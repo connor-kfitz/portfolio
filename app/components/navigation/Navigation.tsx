@@ -6,7 +6,6 @@ import { ArrowLeft, Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { scrollTo } from '@/app/lib/utils';
-import ThemeToggle from './ThemeToggle';
 import LogoMark from './LogoMark';
 
 export default function Navigation() {
@@ -92,10 +91,8 @@ export default function Navigation() {
                     {link.name}
                   </button>
                 ))}
-                <ThemeToggle/>
               </div>
               <div className="md:hidden flex items-center gap-1">
-                <ThemeToggle/>
                 <button
                   onClick={() => setMenuOpen((open) => !open)}
                   className="cursor-pointer inline-flex items-center justify-center w-10 h-10 rounded-md text-foreground hover:bg-muted transition-colors"
@@ -115,7 +112,6 @@ export default function Navigation() {
                 <ArrowLeft className="w-4 h-4"/>
                 Back
               </Link>
-              <ThemeToggle/>
             </>
           }
       </div>
