@@ -24,7 +24,10 @@ export const metadata: Metadata = {
   description: "Full-stack engineer creating intuitive, user-focused web applications."
 }
 
-metadata.icons = { icon: '/favicon.svg' }
+metadata.icons = {
+  icon: '/favicon.svg',
+  apple: { url: '/apple-icon', sizes: '180x180', type: 'image/png' }
+}
 
 export default function RootLayout({
   children

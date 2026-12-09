@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { scrollTo } from '@/app/lib/utils';
 import ThemeToggle from './ThemeToggle';
+import LogoMark from './LogoMark';
 
 export default function Navigation() {
 
@@ -72,9 +73,10 @@ export default function Navigation() {
           ? <>
               <button
                 onClick={() => scrollTo('hero')}
-                className="cursor-pointer text-xl font-bold text-foreground hover:text-primary transition-colors"
+                aria-label="Back to top"
+                className="cursor-pointer rounded-lg transition-transform hover:scale-105"
               >
-                CF
+                <LogoMark className="h-9 w-9"/>
               </button>
               <div className="hidden md:flex items-center gap-8">
                 {navLinks.map((link) => (

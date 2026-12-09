@@ -1,16 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <text
-    x="50%"
-    y="50%"
-    text-anchor="middle"
-      dominant-baseline="central"
-      alignment-baseline="central"
-      dy="0.02em"
-    font-family="Arial, Helvetica, sans-serif"
-    font-size="42"
-    fill="#ffffff"
-    font-weight="800"
-  >
-    CF
-  </text>
+  <rect width="64" height="64" rx="14" fill="#14B8A4"/>
+  <path d="M36 44.5A14 14 0 1 1 28 19H50" fill="none" stroke="#091315" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40.5" cy="33" r="4.5" fill="#091315"/>
 </svg>
