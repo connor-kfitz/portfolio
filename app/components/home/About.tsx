@@ -12,8 +12,8 @@ export default function About() {
             <h2 className="section-title text-foreground">About Me</h2>
             <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
               <p>
-                I&apos;m a software developer with a background in mechatronics engineering — a foundation
-                that shapes how I approach systems thinking, problem decomposition, and long-term reliability
+                I&apos;m a software developer with a background in mechatronics engineering, which
+                shapes how I approach systems thinking, problem decomposition, and long-term reliability
                 in the software I build.
               </p>
               <p>
