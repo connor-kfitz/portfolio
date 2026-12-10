@@ -5,15 +5,11 @@ import { ExternalLink, StickyNote } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
-  animationDelay?: number;
 }
 
-export default function ProjectCard({ project, animationDelay = 0 }: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article
-      className="group bg-card rounded-2xl p-8 card-hover border border-border"
-      style={{ animationDelay: `${animationDelay}ms` }}
-    >
+    <article className="group bg-card rounded-2xl p-8 card-hover border border-border">
       <div className="flex flex-col h-full">
         <h3 className="text-xl font-bold text-card-foreground mb-3 group-hover:text-primary transition-colors">
           {project.name}

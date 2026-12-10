@@ -22,8 +22,8 @@ export default async function ProjectsPage() {
 
         {projects.length > 0
           ? <div className="grid md:grid-cols-2 gap-8">
-              {projects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} animationDelay={index * 100}/>
+              {projects.map((project) => (
+                <ProjectCard key={project.id} project={project}/>
               ))}
             </div>
           : <p className="text-center text-muted-foreground">No projects to show yet. Check back soon.</p>

@@ -44,7 +44,7 @@ export default function Hero() {
     >
 
       <div className="section-container w-full relative z-10 max-md:pb-8 max-md:my-auto">
-        <div className="animate-fade-in relative grid grid-cols-1 lg:grid-cols-[34rem_minmax(0,1fr)] items-start lg:items-center gap-12 lg:gap-16 xl:gap-24 [--art-left:calc(66vw_-_64px)] [--art-top:clamp(38px,calc(38px_+_(947px_-_100vw)_*_1.1676),247px)] md:max-lg:min-h-[calc(var(--art-top)+var(--hero-art))] [--hero-art:min(34vw,460px)]">
+        <div className="relative grid grid-cols-1 lg:grid-cols-[34rem_minmax(0,1fr)] items-start lg:items-center gap-12 lg:gap-16 xl:gap-24 [--art-left:calc(66vw_-_64px)] [--art-top:clamp(38px,calc(38px_+_(947px_-_100vw)_*_1.1676),247px)] md:max-lg:min-h-[calc(var(--art-top)+var(--hero-art))] [--hero-art:min(34vw,460px)]">
 
           {/* Text Column */}
           <div className="text-left min-w-0 md:max-lg:max-w-[26rem]">
@@ -55,7 +55,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mb-10 text-balance">
-              Full-stack engineer creating intuitive, user-focused web applications
+              Full-stack engineer creating intuitive, <span className="whitespace-nowrap">user-focused</span> web applications
             </p>
 
             <div className="flex flex-wrap items-center justify-start gap-5 mb-12">
@@ -138,7 +138,7 @@ export default function Hero() {
       {/* Navigation Arrow */}
       <button
         onClick={() => scrollTo('projects')}
-        className="max-md:hidden cursor-pointer absolute bottom-10 left-1/2 -translate-x-1/2 animate-float"
+        className="max-md:hidden cursor-pointer absolute bottom-10 left-1/2 -translate-x-1/2"
         aria-label="Scroll to projects"
       >
         <ArrowDown className="w-6 h-6 text-muted-foreground"/>
