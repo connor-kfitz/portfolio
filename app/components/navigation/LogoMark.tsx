@@ -7,16 +7,16 @@ export default function LogoMark({ className }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="64" height="64" rx="14" fill="#14B8A4" />
+      <rect width="64" height="64" rx="14" fill="#0F756D" />
       <path
         d="M36 44.5A14 14 0 1 1 28 19H50"
         fill="none"
-        stroke="#091315"
+        stroke="#FFFFFF"
         strokeWidth="7"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="40.5" cy="33" r="4.5" fill="#091315" />
+      <circle cx="40.5" cy="33" r="4.5" fill="#FFFFFF" />
     </svg>
   );
 }
