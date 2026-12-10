@@ -51,14 +51,15 @@ export default function Hero() {
 
             {/* Header */}
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-foreground mb-6 tracking-tight">
-              <span>Connor Fitzsimmons</span>
+              <span className="hero-settle inline-block">Connor</span>{' '}
+              <span className="hero-settle inline-block [--delay:90ms]">Fitzsimmons</span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mb-10 text-balance">
+            <p className="hero-rise [--delay:220ms] text-xl md:text-2xl text-muted-foreground max-w-2xl mb-10 text-balance">
               Full-stack engineer creating intuitive, <span className="whitespace-nowrap">user-focused</span> web applications
             </p>
 
-            <div className="flex flex-wrap items-center justify-start gap-5 mb-12">
+            <div className="hero-rise [--delay:320ms] flex flex-wrap items-center justify-start gap-5 mb-12">
               <button
                 onClick={() => scrollTo('projects')}
                 className="btn-primary cursor-pointer px-8 py-4 rounded-xl font-medium transition-all hover:shadow-lg hover:shadow-primary/20"
@@ -74,7 +75,7 @@ export default function Hero() {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center justify-start gap-6">
+            <div className="hero-rise [--delay:420ms] flex items-center justify-start gap-6">
               <Link
                 href={githubUrl}
                 target="_blank"
@@ -99,7 +100,7 @@ export default function Hero() {
             {/* Circle */}
             <div
               aria-hidden="true"
-              className="absolute left-1/2 top-0 -translate-x-1/2 size-(--hero-art) rounded-full bg-[#CCFBF1] dark:bg-teal-900/40"
+              className="hero-circle absolute left-1/2 top-0 -translate-x-1/2 size-(--hero-art) rounded-full bg-[#CCFBF1] dark:bg-teal-900/40"
             />
             <Image
               src="/images/home/tabby-cutout.png"
@@ -122,7 +123,7 @@ export default function Hero() {
           {/* Circle */}
           <div
             aria-hidden="true"
-            className={`absolute left-[calc(var(--larry)*-0.0325)] top-[calc(var(--larry)*0.12)] w-[94%] aspect-square rounded-full bg-[#CCFBF1] dark:bg-teal-900/40 ${larryScrollClass}`}
+            className={`hero-circle absolute left-[calc(var(--larry)*-0.0325)] top-[calc(var(--larry)*0.12)] w-[94%] aspect-square rounded-full bg-[#CCFBF1] dark:bg-teal-900/40 ${larryScrollClass}`}
           />
           <Image
             src="/images/home/larry-cutout.png"
@@ -141,7 +142,7 @@ export default function Hero() {
         className="max-md:hidden cursor-pointer absolute bottom-10 left-1/2 -translate-x-1/2"
         aria-label="Scroll to projects"
       >
-        <ArrowDown className="w-6 h-6 text-muted-foreground"/>
+        <ArrowDown className={`w-6 h-6 text-muted-foreground ${isAtTop ? 'hero-nudge' : ''}`}/>
       </button>
 
     </section>
