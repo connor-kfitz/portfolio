@@ -1,0 +1,40 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+
+interface ScrollRevealProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export default function ScrollReveal({ children, className = '' }: ScrollRevealProps) {
+
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const alreadyInView = element.getBoundingClientRect().top < window.innerHeight * 0.9;
+    if (prefersReducedMotion || alreadyInView) return;
+
+    element.dataset.reveal = 'pending';
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        element.dataset.reveal = 'revealed';
+        observer.disconnect();
+      }
+    }, { rootMargin: '100000px 0px -15% 0px' });
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <article ref={ref} className={`reveal ${className}`}>
+      {children}
+    </article>
+  );
+}
