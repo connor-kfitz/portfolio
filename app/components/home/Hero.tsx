@@ -100,7 +100,7 @@ export default function Hero() {
             {/* Circle */}
             <div
               aria-hidden="true"
-              className="hero-circle absolute left-1/2 top-0 -translate-x-1/2 size-(--hero-art) rounded-full bg-[#CCFBF1] dark:bg-teal-900/40"
+              className="hero-circle absolute left-1/2 top-0 -translate-x-1/2 size-(--hero-art) rounded-full bg-disc"
             />
             <Image
               src="/images/home/tabby-cutout.png"
@@ -123,7 +123,7 @@ export default function Hero() {
           {/* Circle */}
           <div
             aria-hidden="true"
-            className={`hero-circle absolute left-[calc(var(--larry)*-0.0325)] top-[calc(var(--larry)*0.12)] w-[94%] aspect-square rounded-full bg-[#CCFBF1] dark:bg-teal-900/40 ${larryScrollClass}`}
+            className={`hero-circle absolute left-[calc(var(--larry)*-0.0325)] top-[calc(var(--larry)*0.12)] w-[94%] aspect-square rounded-full bg-disc ${larryScrollClass}`}
           />
           <Image
             src="/images/home/larry-cutout.png"

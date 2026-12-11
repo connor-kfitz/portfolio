@@ -36,11 +36,15 @@
   --color-input: hsl(214 32% 91%);
   --color-ring: hsl(175 77% 26%);
 
+  --color-disc: #CCFBF1;
+
   --shadow-card: 0 4px 6px -1px hsl(222 47% 11% / 0.05),
                  0 2px 4px -2px hsl(222 47% 11% / 0.05);
 
   --shadow-card-hover: 0 20px 25px -5px hsl(222 47% 11% / 0.1),
                        0 8px 10px -6px hsl(222 47% 11% / 0.1);
+
+  --shadow-chip: 0 1px 2px hsl(222 47% 11% / 0.05);
 
   --gradient-hero: linear-gradient(
     135deg,
@@ -87,11 +91,15 @@
   --color-input: hsl(188 22% 17%);
   --color-ring: hsl(173 70% 45%);
 
+  --color-disc: hsl(176 61% 19% / 0.4);
+
   --shadow-card: 0 4px 6px -1px hsl(0 0% 0% / 0.3),
                  0 2px 4px -2px hsl(0 0% 0% / 0.3);
 
   --shadow-card-hover: 0 20px 25px -5px hsl(0 0% 0% / 0.45),
                        0 8px 10px -6px hsl(0 0% 0% / 0.45);
+
+  --shadow-chip: 0 1px 2px hsl(0 0% 0% / 0.3);
 
   --gradient-hero: linear-gradient(
     135deg,
@@ -279,6 +287,93 @@
   .reveal-media,
   .reveal-text {
     transition: box-shadow 300ms ease-out;
+  }
+}
+
+/* ───────────────────────────────────────────── */
+/* Stack Build */
+/* ───────────────────────────────────────────── */
+
+.stack-build {
+  --step: 200ms;
+  --stack-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-line {
+  transform-origin: top;
+  transition: transform var(--step) linear calc(var(--i) * var(--step));
+}
+
+.stack-node {
+  transition:
+    opacity 200ms ease-out calc(var(--i) * var(--step)),
+    transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * var(--step));
+}
+
+.stack-band {
+  transition:
+    opacity 500ms var(--stack-ease) calc(var(--i) * var(--step) + 60ms),
+    transform 500ms var(--stack-ease) calc(var(--i) * var(--step) + 60ms);
+}
+
+.stack-band > li {
+  transition:
+    opacity 350ms var(--stack-ease) calc(var(--i) * var(--step) + 160ms + var(--j) * 40ms),
+    transform 350ms var(--stack-ease) calc(var(--i) * var(--step) + 160ms + var(--j) * 40ms);
+}
+
+.stack-tools {
+  transition:
+    opacity 600ms var(--stack-ease) 800ms,
+    transform 600ms var(--stack-ease) 800ms;
+}
+
+.reveal[data-reveal="pending"] .stack-line {
+  transform: scaleY(0);
+}
+
+.reveal[data-reveal="pending"] .stack-node {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.reveal[data-reveal="pending"] .stack-band {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+.reveal[data-reveal="pending"] .stack-band > li {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.reveal[data-reveal="pending"] .stack-tools {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.stack-signal {
+  opacity: 0;
+}
+
+@keyframes stack-signal {
+  from { top: 0; opacity: 1; }
+  to { top: 100%; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-reveal="revealed"] .stack-signal {
+    animation: stack-signal 320ms linear calc(1300ms + var(--i) * 320ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-line,
+  .stack-node,
+  .stack-band,
+  .stack-band > li,
+  .stack-tools {
+    transition: none;
   }
 }
 

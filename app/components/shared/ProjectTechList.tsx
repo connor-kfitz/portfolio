@@ -8,7 +8,7 @@ export default function ProjectTechList({ technologies }: ProjectTechListProps) 
       {technologies.map((tech) => (
         <li
           key={tech}
-          className="px-3 py-1 text-xs font-medium bg-secondary text-secondary-foreground rounded-full"
+          className="inline-flex items-center h-7 px-3 rounded-full bg-card border border-border text-xs font-medium text-card-foreground shadow-chip"
         >
           {tech}
         </li>

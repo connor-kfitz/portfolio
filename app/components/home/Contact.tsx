@@ -69,14 +69,14 @@ export default function ContactSection() {
     <>
       <section id="contact" className="bg-background">
         <div className="section-container">
-          <div className="text-center mb-16">
+          <div className="max-w-2xl mb-12 md:mb-16">
             <h2 className="section-title text-foreground">Let&apos;s Work Together</h2>
-            <p className="section-subtitle">
+            <p className="section-subtitle mb-0">
               For inquiries or collaborations, feel free to send a message.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-16 max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16">
 
             {/* Contact Form */}
             <form onSubmit={handleSubmit} className="space-y-6">

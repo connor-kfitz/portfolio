@@ -5,11 +5,13 @@ import { useEffect, useRef } from 'react';
 interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;
+  as?: 'article' | 'div';
 }
 
-export default function ScrollReveal({ children, className = '' }: ScrollRevealProps) {
+export default function ScrollReveal({ children, className = '', as = 'article' }: ScrollRevealProps) {
 
-  const ref = useRef<HTMLElement>(null);
+  const Tag: React.ElementType = as;
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = ref.current;
@@ -33,8 +35,8 @@ export default function ScrollReveal({ children, className = '' }: ScrollRevealP
   }, []);
 
   return (
-    <article ref={ref} className={`reveal ${className}`}>
+    <Tag ref={ref} className={`reveal ${className}`}>
       {children}
-    </article>
+    </Tag>
   );
 }
