@@ -29,11 +29,11 @@
   --color-accent: hsl(175 77% 26%);
   --color-accent-foreground: hsl(0 0% 100%);
 
-  --color-destructive: hsl(0 84% 60%);
+  --color-destructive: hsl(0 72% 45%);
   --color-destructive-foreground: hsl(0 0% 100%);
 
   --color-border: hsl(214 32% 91%);
-  --color-input: hsl(214 32% 91%);
+  --color-input: hsl(214 15% 57%);
   --color-ring: hsl(175 77% 26%);
 
   --color-disc: #CCFBF1;
@@ -88,7 +88,7 @@
   --color-destructive-foreground: hsl(0 0% 100%);
 
   --color-border: hsl(188 22% 17%);
-  --color-input: hsl(188 22% 17%);
+  --color-input: hsl(188 14% 40%);
   --color-ring: hsl(173 70% 45%);
 
   --color-disc: hsl(176 61% 19% / 0.4);
@@ -164,6 +164,8 @@
   .section-title {
     font-size: 2.25rem;
     font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
     margin-bottom: 1rem;
   }
 
@@ -287,6 +289,116 @@
   .reveal-media,
   .reveal-text {
     transition: box-shadow 300ms ease-out;
+  }
+}
+
+/* ───────────────────────────────────────────── */
+/* Contact Sent */
+/* ───────────────────────────────────────────── */
+
+.contact-sent {
+  animation: contact-sent-in 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
+}
+
+.contact-sent-ring,
+.contact-sent-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.contact-sent-ring {
+  animation: contact-sent-draw 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms backwards;
+}
+
+.contact-sent-check {
+  animation: contact-sent-draw 450ms cubic-bezier(0.22, 1, 0.36, 1) 650ms backwards;
+}
+
+.contact-plane[data-state="sending"] {
+  animation: contact-plane-drift 900ms ease-in-out infinite alternate;
+}
+
+.contact-plane[data-state="launching"] {
+  animation: contact-plane-launch 450ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.contact-plane[data-state="sent"] {
+  visibility: hidden;
+}
+
+.contact-field-error {
+  animation: contact-nudge-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-alert {
+  animation: contact-nudge-in 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.copy-email-check {
+  animation: copy-email-check-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes contact-plane-drift {
+  to {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes contact-plane-launch {
+  20% {
+    transform: translate(-3px, 3px);
+  }
+  to {
+    transform: translate(140px, -56px) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes contact-nudge-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes copy-email-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes contact-sent-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes contact-sent-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-sent,
+  .contact-sent-ring,
+  .contact-sent-check,
+  .contact-plane {
+    animation: none;
+  }
+
+  .contact-field-error,
+  .contact-alert,
+  .copy-email-check {
+    animation-name: contact-fade-in;
+  }
+}
+
+@keyframes contact-fade-in {
+  from {
+    opacity: 0;
   }
 }
 

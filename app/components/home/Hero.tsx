@@ -1,10 +1,9 @@
 "use client";
 
 import Image from 'next/image';
-import Link from 'next/link';
+import SocialLinks from '../shared/SocialLinks';
 
 import { ArrowDown } from 'lucide-react';
-import { githubUrl, linkedinUrl } from '@/app/lib/constants';
 import { scrollTo } from '@/app/lib/utils';
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
@@ -75,24 +74,7 @@ export default function Hero() {
             </div>
 
             {/* Social Links */}
-            <div className="hero-rise [--delay:420ms] flex items-center justify-start gap-6">
-              <Link
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all"
-              >
-                <Image src="/images/home/github.svg" alt="GitHub" width={20} height={20} className="dark:invert"/>
-              </Link>
-              <Link
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all"
-              >
-                <Image src="/images/home/linkedin.svg" alt="LinkedIn" width={20} height={20} className="dark:invert"/>
-              </Link>
-            </div>
+            <SocialLinks className="hero-rise [--delay:420ms] justify-start gap-6"/>
           </div>
 
           {/* Image Column */}
