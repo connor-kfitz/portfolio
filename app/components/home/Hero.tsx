@@ -51,14 +51,14 @@ export default function Hero() {
             {/* Header */}
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-foreground mb-6 tracking-tight">
               <span className="hero-settle inline-block">Connor</span>{' '}
-              <span className="hero-settle inline-block [--delay:90ms]">Fitzsimmons</span>
+              <span className="hero-settle inline-block [--delay:150ms]">Fitzsimmons</span>
             </h1>
 
-            <p className="hero-rise [--delay:220ms] text-xl md:text-2xl text-muted-foreground max-w-2xl mb-10 text-balance">
+            <p className="hero-rise [--delay:400ms] text-xl md:text-2xl text-muted-foreground max-w-2xl mb-10 text-balance">
               Full-stack engineer creating intuitive, <span className="whitespace-nowrap">user-focused</span> web applications
             </p>
 
-            <div className="hero-rise [--delay:320ms] flex flex-wrap items-center justify-start gap-5 mb-12">
+            <div className="hero-rise [--delay:560ms] flex flex-wrap items-center justify-start gap-5 mb-12">
               <button
                 onClick={() => scrollTo('projects')}
                 className="btn-primary cursor-pointer px-8 py-4 rounded-xl font-medium transition-all hover:shadow-lg hover:shadow-primary/20"
@@ -74,7 +74,7 @@ export default function Hero() {
             </div>
 
             {/* Social Links */}
-            <SocialLinks className="hero-rise [--delay:420ms] justify-start gap-6"/>
+            <SocialLinks className="hero-rise [--delay:720ms] justify-start gap-6"/>
           </div>
 
           {/* Image Column */}
