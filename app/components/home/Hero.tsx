@@ -5,10 +5,11 @@ import SocialLinks from '../shared/SocialLinks';
 
 import { ArrowDown } from 'lucide-react';
 import { scrollTo } from '@/app/lib/utils';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 
-const LARRY_HIDE_SCROLL_Y = 24;
+const ARROW_HIDE_SCROLL_Y = 24;
+const LARRY_HIDE_DISTANCE = 160;
 
 const BACK_LEG_FADE = 'linear-gradient(to right, #000 94%, transparent), linear-gradient(#000, #000)';
 const BACK_LEG_FADE_SIZE = '100% 84%, 100% 17%';
@@ -25,15 +26,28 @@ const backLegFadeStyle: CSSProperties = {
 
 export default function Hero() {
   const [isAtTop, setIsAtTop] = useState(true);
+  const larryRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const update = () => setIsAtTop(window.scrollY <= LARRY_HIDE_SCROLL_Y);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const progress = Math.min(Math.max(window.scrollY / LARRY_HIDE_DISTANCE, 0), 1);
+      larryRef.current?.style.setProperty('--larry-hide', progress.toString());
+      setIsAtTop(window.scrollY <= ARROW_HIDE_SCROLL_Y);
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    }
   }, []);
 
-  const larryScrollClass = `will-change-[translate,opacity] transition-[translate,opacity] duration-600 ease-in-out motion-reduce:transition-none ${isAtTop ? 'translate-y-0 opacity-100' : 'translate-y-[calc(var(--larry)*0.8)] opacity-0'}`;
+  const larryScrollClass = 'will-change-[translate,opacity] translate-y-[calc(var(--larry)*0.8*var(--larry-hide))] motion-reduce:translate-y-0 opacity-[calc(1_-_var(--larry-hide))]';
 
   return (
     <section
@@ -100,7 +114,7 @@ export default function Hero() {
       </div>
 
       {/* Mobile Image */}
-      <div className="md:hidden w-full px-6 [--larry:min(calc((100vw_-_3rem)*1.15),391px)]">
+      <div ref={larryRef} className="md:hidden w-full px-6 [--larry:min(calc((100vw_-_3rem)*1.15),391px)] [--larry-hide:0]">
         <div className="relative ml-[calc(50%_-_var(--larry)*0.4375)] w-(--larry) h-[calc(var(--larry)*0.754)] overflow-y-clip">
           {/* Circle */}
           <div
