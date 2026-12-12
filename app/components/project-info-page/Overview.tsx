@@ -5,21 +5,17 @@ interface OverviewProps {
 }
 
 export default function Overview({ overview }: OverviewProps) {
-  
-  if (!overview) return null;
+
+  if (!overview || overview.length === 0) return null;
 
   return (
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold text-foreground mb-4">Overview</h2>
-      {Array.isArray(overview) ? (
-        <div>
-          {overview.map((line, idx) => (
-            <p key={idx} className="text-muted-foreground leading-relaxed mb-4">{parseTextToJSX(line)}</p>
-          ))}
-        </div>
-      ) : (
-        <p className="text-muted-foreground leading-relaxed">{parseTextToJSX(overview)}</p>
-      )}
+    <section className="mb-16 md:mb-20">
+      <h2 className="text-2xl md:text-3xl font-bold text-foreground text-balance mb-5">Overview</h2>
+      <div className="case-prose">
+        {overview.map((line, idx) => (
+          <p key={idx}>{parseTextToJSX(line)}</p>
+        ))}
+      </div>
     </section>
   );
 }

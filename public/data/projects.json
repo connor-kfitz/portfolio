@@ -6,6 +6,16 @@
     "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     "featured": true,
     "highlight": "+60% indexed pages · 98% faster content updates",
+    "meta": [
+      {
+        "label": "Type",
+        "value": "Client project"
+      },
+      {
+        "label": "Team",
+        "value": "<Link href=\"https://www.linkedin.com/in/adamrwood\">Adam Wood<Link/> (UI/UX), <Link href=\"https://www.linkedin.com/in/sony-chen-48433b135\">Sony Chen<Link/> (3D rendering)"
+      }
+    ],
     "overview": [
       "South West Exposures is a specialized engineering and technology firm focused on creating innovative shielding solutions for sectors that work with advanced drug therapies and radiological materials.",
       "They came to me with an existing WordPress website that no longer reflected the quality or sophistication of their work. The site suffered from poor SEO performance, inconsistent structure, and an outdated user interface that made it difficult for visitors to quickly understand their products and expertise. They wanted a completely new look and feel for the UI, along with a stronger foundation for search visibility. Just as importantly, they needed the ability to easily add and manage their own content, rather than relying on static, hard-coded pages, so their site could grow and evolve alongside the business."
@@ -14,15 +24,41 @@
       "Custom content management system",
       "Product catalog with filters and sorting",
       "Contact form powered by Resend",
-      "Responsive design for mobile and desktop",
-      "SEO optimized with dynamic meta tags",
-      "Deployed on Vercel with automated CI/CD"
+      "SEO optimized with dynamic meta tags"
     ],
     "challenges": [
-      "A major early challenge was sourcing the right creative talent to support the new design direction. The project required both a UI/UX designer to help shape the user experience and a 3D renderer to create high quality product imagery that accurately reflected SW Exposures’ offerings.",
-      "I collaborated closely with two specialists who brought deep expertise to the project. UI and UX design was led by <Link href=\"https://www.linkedin.com/in/adamrwood\">Adam Wood<Link/>, while 3D product rendering was handled by <Link href=\"https://www.linkedin.com/in/sony-chen-48433b135\">Sony Chen<Link/>. Their combined work made it possible to clearly present complex, highly technical products through a clean and consistent visual system.",
-      "Another key challenge was choosing a technology stack that could support long term growth while significantly improving SEO performance. The previous site struggled with search visibility and limited flexibility for modern optimization techniques.",
-      "Next.js was selected as the foundation for the rebuild due to its performance and SEO advantages. PostgreSQL was used as the primary database to support structured, scalable content management and future expansion. Each product page was implemented with dynamic meta tags to improve search relevance, and an automated sitemap was generated and submitted to Google Search Console. This combination created a fast, SEO focused platform that allows for easy content updates and long term maintainability."
+      {
+        "title": "Finding the right creative team",
+        "paragraphs": [
+          "A major early challenge was sourcing the right creative talent to support the new design direction. The project required both a UI/UX designer to help shape the user experience and a 3D renderer to create high quality product imagery that accurately reflected SW Exposures’ offerings.",
+          "I collaborated closely with two specialists who brought deep expertise to the project. UI and UX design was led by <Link href=\"https://www.linkedin.com/in/adamrwood\">Adam Wood<Link/>, while 3D product rendering was handled by <Link href=\"https://www.linkedin.com/in/sony-chen-48433b135\">Sony Chen<Link/>. Their combined work made it possible to clearly present complex, highly technical products through a clean and consistent visual system."
+        ]
+      },
+      {
+        "title": "A stack built for search",
+        "paragraphs": [
+          "Another key challenge was choosing a technology stack that could support long term growth while significantly improving SEO performance. The previous site struggled with search visibility and limited flexibility for modern optimization techniques.",
+          "Next.js was selected as the foundation for the rebuild due to its performance and SEO advantages. PostgreSQL was used as the primary database to support structured, scalable content management and future expansion. Each product page was implemented with dynamic meta tags to improve search relevance, and an automated sitemap was generated and submitted to Google Search Console. This combination created a fast, SEO focused platform that allows for easy content updates and long term maintainability."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "value": "+60%",
+        "label": "indexed pages"
+      },
+      {
+        "value": "+40%",
+        "label": "site traffic"
+      },
+      {
+        "value": "+30%",
+        "label": "time on site"
+      },
+      {
+        "value": "98%",
+        "label": "faster content updates"
+      }
     ],
     "outcomes": [
       "Following launch, the new site delivered measurable improvements in performance, visibility, and engagement. Search visibility increased significantly, with indexed pages growing by over 60 percent and several core product pages beginning to rank within the top 10 to 20 results for relevant industry search terms. Dynamic metadata and a properly structured sitemap helped accelerate indexing through Google Search Console.",
@@ -32,10 +68,22 @@
     "liveUrl": "https://www.swexposures.com",
     "repoUrl": "https://github.com/connor-kfitz/south-west-exposures",
     "images": [
-      "/images/projects/south-west-exposures/home.png",
-      "/images/projects/south-west-exposures/pip.png",
-      "/images/projects/south-west-exposures/plp.png",
-      "/images/projects/south-west-exposures/admin-products.png"
+      {
+        "src": "/images/projects/south-west-exposures/home.png",
+        "caption": "Home page"
+      },
+      {
+        "src": "/images/projects/south-west-exposures/pip.png",
+        "caption": "Product detail page"
+      },
+      {
+        "src": "/images/projects/south-west-exposures/plp.png",
+        "caption": "Product catalog with filters"
+      },
+      {
+        "src": "/images/projects/south-west-exposures/admin-products.png",
+        "caption": "Admin: product management"
+      }
     ]
   },
   {
@@ -45,6 +93,12 @@
     "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Better Auth"],
     "featured": true,
     "highlight": "1,200+ students · 1,500 enrollments migrated",
+    "meta": [
+      {
+        "label": "Type",
+        "value": "Client project"
+      }
+    ],
     "overview": [
       "Synergy QMP provides online training and certification in the Transportation of Dangerous Goods, Class 7 (radioactive materials) for nuclear medicine, radiopharmacy, and research staff across Canada. Students sign in, read the course material, take the exam, and download a certificate their employer can trust.",
       "Their existing platform was a WordPress site from 2017 paired with a separate PHP application for exams. The plugins no longer received security fixes, course PDFs and the exam answer file could be downloaded by anyone with the link, and student passwords were stored as unsalted MD5 hashes. I rebuilt it as a single Next.js application with a modern public site, a student area, and a full admin panel, all in English and French."
@@ -55,15 +109,42 @@
       "Certificate PDFs generated in the course language with unique certificate numbers",
       "Course material served only to signed in, enrolled students",
       "Admin dashboard with charts, user management, CSV import, question banks, and an audit log",
-      "Light and dark mode admin panel",
-      "Old URLs forwarded to their new pages to preserve search rankings",
-      "Deployed on Vercel with database migrations applied during production builds"
+      "Old URLs forwarded to their new pages to preserve search rankings"
     ],
     "challenges": [
-      "The biggest challenge was moving over years of existing data without disrupting active students. The legacy MySQL database held more than 1,200 students, 1,500 enrollments, 860 past exam attempts, and the full question bank, spread across two systems with inconsistent structure.",
-      "I wrote a migration script that parses the legacy dump, builds a migration plan, and produces a report before anything is written. Dry runs against a separate database branch let me rehearse the migration until every past answer was matched to its question. Passwords were the trickiest part. Rather than forcing every student to reset, the new auth layer verifies the old MD5 hash on first sign in and transparently upgrades it to modern hashing.",
-      "The exam itself also needed to be reliable. Students often take it between clinical shifts, so a dropped connection or accidental refresh could not cost them an attempt. Each answer is saved to the server as it is selected, the attempt resumes exactly where it left off, and the deadline is enforced on the server rather than trusting the browser's timer.",
-      "Finally, everything had to work in two languages from the start. Every page, email, exam, and certificate exists in both English and French, and the language switch keeps students on the same page."
+      {
+        "title": "Migrating years of live data",
+        "paragraphs": [
+          "The biggest challenge was moving over years of existing data without disrupting active students. The legacy MySQL database held more than 1,200 students, 1,500 enrollments, 860 past exam attempts, and the full question bank, spread across two systems with inconsistent structure.",
+          "I wrote a migration script that parses the legacy dump, builds a migration plan, and produces a report before anything is written. Dry runs against a separate database branch let me rehearse the migration until every past answer was matched to its question. Passwords were the trickiest part. Rather than forcing every student to reset, the new auth layer verifies the old MD5 hash on first sign in and transparently upgrades it to modern hashing."
+        ]
+      },
+      {
+        "title": "An exam that survives a dropped connection",
+        "paragraphs": [
+          "The exam itself also needed to be reliable. Students often take it between clinical shifts, so a dropped connection or accidental refresh could not cost them an attempt. Each answer is saved to the server as it is selected, the attempt resumes exactly where it left off, and the deadline is enforced on the server rather than trusting the browser's timer."
+        ]
+      },
+      {
+        "title": "Two languages from day one",
+        "paragraphs": [
+          "Finally, everything had to work in two languages from the start. Every page, email, exam, and certificate exists in both English and French, and the language switch keeps students on the same page."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "value": "1,200+",
+        "label": "students migrated"
+      },
+      {
+        "value": "1,500",
+        "label": "enrollments migrated"
+      },
+      {
+        "value": "860",
+        "label": "past exam attempts preserved"
+      }
     ],
     "outcomes": [
       "Synergy QMP now runs on a single, maintainable platform instead of two aging systems. The security issues of the old site are gone: course material and exam content are only available to enrolled students, passwords are properly hashed, and each admin has their own account with every change recorded in an audit log.",
@@ -72,38 +153,67 @@
     "liveUrl": "https://www.synergyqmp.com",
     "repoUrl": "https://github.com/fitz-systems/synergy-qmp",
     "images": [
-      "/images/projects/synergy-qmp/home.png",
-      "/images/projects/synergy-qmp/exam.png",
-      "/images/projects/synergy-qmp/admin-dashboard.png"
+      {
+        "src": "/images/projects/synergy-qmp/home.png",
+        "caption": "Home page"
+      },
+      {
+        "src": "/images/projects/synergy-qmp/exam.png",
+        "caption": "Timed exam in progress"
+      },
+      {
+        "src": "/images/projects/synergy-qmp/admin-dashboard.png",
+        "caption": "Admin dashboard"
+      }
     ]
   },
   {
     "id": "2",
     "name": "Fitzsystems",
-    "description": "Software development business website. Designed to provide information on services, showcase projects, and setup a line of communication for potential clients.",
+    "description": "Software development business website. Designed to provide information on services, showcase projects, and set up a line of communication for potential clients.",
     "technologies": ["Next.js", "TypeScript", "Tailwind CSS"],
     "featured": true,
+    "meta": [
+      {
+        "label": "Type",
+        "value": "My own business"
+      }
+    ],
     "overview": [
-      "Fitzsystems is my software development business where I design and build software solutions. I have plans to launch other SAAS products under the Fitzsystems brand, so I created a strong foundation for future growth and expansion."
+      "Fitzsystems is my software development business where I design and build software solutions. I have plans to launch other SaaS products under the Fitzsystems brand, so I created a strong foundation for future growth and expansion."
     ],
-    "keyFeatures": [
-      "Modern Design inspired by ShadCN",
-      "Hero section with custom animation",
-      "Meeting scheduler integrated with Calendly",
-      "Responsive design for mobile and desktop"
-    ],
+    "keyFeatures": ["Hero section with custom animation", "Meeting scheduler integrated with Calendly"],
     "challenges": [
-      "The main challenge for this project was creating a clean, modern design that effectively communicated my services and expertise without overcomplicating the development process.",
-      "To address this challenge, I leveraged V0 to create a ShadCN inspired design. I was able to iterate over versions and tweak the design to my standards and needs.",
-      "Another major challenge was the hero section background animation. I was unable to find a suitable design, even with the use of V0.",
-      "I came up with the idea of having my companies logo falling from the top of the page. After tweaking with the colors, sizes, and animation, I was able to create a unique and eye catching animation that fit the design of the site and my brand."
+      {
+        "title": "A clean design without overbuilding",
+        "paragraphs": [
+          "The main challenge for this project was creating a clean, modern design that effectively communicated my services and expertise without overcomplicating the development process.",
+          "To address this challenge, I leveraged v0 to create a shadcn/ui inspired design. I was able to iterate over versions and tweak the design to my standards and needs."
+        ]
+      },
+      {
+        "title": "A hero animation of my own",
+        "paragraphs": [
+          "Another major challenge was the hero section background animation. I was unable to find a suitable design, even with the use of v0.",
+          "I came up with the idea of having my company's logo falling from the top of the page. After tweaking with the colors, sizes, and animation, I was able to create a unique and eye catching animation that fit the design of the site and my brand."
+        ]
+      }
     ],
     "liveUrl": "https://fitzsystems.ca",
     "repoUrl": "https://github.com/connor-kfitz/fitzsystems",
     "images": [
-      "/images/projects/fitzsystems/home.png",
-      "/images/projects/fitzsystems/services.png",
-      "/images/projects/fitzsystems/contact.png"
+      {
+        "src": "/images/projects/fitzsystems/home.png",
+        "caption": "Home page"
+      },
+      {
+        "src": "/images/projects/fitzsystems/services.png",
+        "caption": "Services page"
+      },
+      {
+        "src": "/images/projects/fitzsystems/contact.png",
+        "caption": "Contact and meeting scheduler"
+      }
     ]
   }
 ]

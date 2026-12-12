@@ -17,7 +17,7 @@ export default function ProjectLinks({ project }: ProjectLinksProps) {
         className="inline-flex items-center gap-2 py-1.5 -my-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
       >
         <ExternalLink className="w-4 h-4"/>
-        Live Demo
+        Visit Site
         <span className="sr-only">{` of ${project.name} (opens in a new tab)`}</span>
       </Link>
       <Link

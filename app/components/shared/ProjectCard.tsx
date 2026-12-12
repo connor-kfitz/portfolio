@@ -19,7 +19,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       {coverImage && (
         <div className="relative aspect-[16/10] border-b border-border bg-muted">
           <Image
-            src={coverImage}
+            src={coverImage.src}
             alt={`${project.name} website screenshot`}
             fill
             sizes="(min-width: 1152px) 536px, (min-width: 768px) 50vw, 100vw"

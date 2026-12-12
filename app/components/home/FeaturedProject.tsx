@@ -27,7 +27,7 @@ export default function FeaturedProject({ project, reversed = false }: FeaturedP
           className={`reveal-media relative block aspect-[16/10] rounded-2xl overflow-hidden border border-border bg-muted shadow-[var(--shadow-card)] group-hover:shadow-[var(--shadow-card-hover)] ${reversed ? 'lg:order-2 [--reveal-x:48px]' : ''}`}
         >
           <Image
-            src={coverImage}
+            src={coverImage.src}
             alt=""
             fill
             sizes="(min-width: 1152px) 520px, (min-width: 1024px) 45vw, 100vw"

@@ -10,7 +10,7 @@ export default async function ProjectsPage() {
   const projects: Project[] = await res.json();
 
   return (
-    <main className="min-h-screen bg-background pt-24">
+    <main id="top" className="min-h-screen bg-background pt-24">
       <div className="section-container">
 
         <div className="text-center mb-16">

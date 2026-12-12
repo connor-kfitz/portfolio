@@ -12,6 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? process.env.URL ?? "http://localhost:3000"),
   title: "Connor Fitzsimmons",
   description: "Full-stack engineer creating intuitive, user-focused web applications."
 }

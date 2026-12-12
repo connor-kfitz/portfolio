@@ -16,7 +16,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Connor Fitzsimmons
           </p>
           <div className="flex items-center gap-6">
-            <button onClick={() => scrollTo(onProjectsRoute ? 'projects' : 'hero')} className="cursor-pointer text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <button onClick={() => scrollTo(onProjectsRoute ? 'top' : 'hero')} className="cursor-pointer text-sm text-muted-foreground hover:text-foreground transition-colors">
               Back to Top
             </button>
           </div>

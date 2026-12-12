@@ -1,5 +1,3 @@
-import { CheckCircle2 } from "lucide-react";
-
 interface FeaturesProps {
   features?: string[];
 }
@@ -7,18 +5,20 @@ interface FeaturesProps {
 export default function Features({ features }: FeaturesProps) {
 
   if (!features || features.length === 0) return null;
-  
+
   return (
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold text-foreground mb-6">Key Features</h2>
-      <div className="grid md:grid-cols-2 gap-4">
-        {features.map((feature, index) => (
-          <div key={index} className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border">
-            <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0"/>
-            <span className="text-card-foreground">{feature}</span>
-          </div>
+    <section className="mb-16 md:mb-20">
+      <h2 className="text-2xl md:text-3xl font-bold text-foreground text-balance mb-6">Key Features</h2>
+      <ul className="grid md:grid-cols-2 md:gap-x-12">
+        {features.map((feature) => (
+          <li
+            key={feature}
+            className="py-4 border-t border-border text-foreground text-pretty first:border-t-0 first:pt-0 md:[&:nth-child(2)]:border-t-0 md:[&:nth-child(2)]:pt-0"
+          >
+            {feature}
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

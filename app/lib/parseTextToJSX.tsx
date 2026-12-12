@@ -21,8 +21,9 @@ export function parseTextToJSX(text?: string | null) {
     const label = match[2];
 
     parts.push(
-      <Link key={parts.length} href={href} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+      <Link key={parts.length} href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary transition-colors">
         {label}
+        <span className="sr-only"> (opens in a new tab)</span>
       </Link>
     );
 
