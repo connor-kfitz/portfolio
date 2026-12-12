@@ -33,12 +33,12 @@ export default function Hero() {
     return () => window.removeEventListener('scroll', update);
   }, []);
 
-  const larryScrollClass = `transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none ${isAtTop ? 'translate-y-0 opacity-100' : 'translate-y-[calc(var(--larry)*1.6)] opacity-0'}`;
+  const larryScrollClass = `will-change-[translate,opacity] transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none ${isAtTop ? 'translate-y-0 opacity-100' : 'translate-y-[calc(var(--larry)*1.6)] opacity-0'}`;
 
   return (
     <section
       id="hero"
-      className="min-h-screen flex max-md:flex-col items-center justify-center max-md:justify-between relative overflow-hidden"
+      className="min-h-svh md:min-h-screen flex max-md:flex-col items-center justify-center max-md:justify-between relative overflow-hidden"
       style={{ background: 'var(--gradient-hero)' }}
     >
 
