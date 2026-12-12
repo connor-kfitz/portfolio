@@ -405,6 +405,8 @@
 .stack-build {
   --step: 200ms;
   --stack-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --flow-start: 1250ms;
+  --flow-step: 240ms;
 }
 
 .stack-line {
@@ -460,18 +462,28 @@
   transform: translateY(12px);
 }
 
-.stack-signal {
-  opacity: 0;
+.stack-flow {
+  transform: scaleY(0);
+  transform-origin: top;
 }
 
-@keyframes stack-signal {
-  from { top: 0; opacity: 1; }
-  to { top: 100%; opacity: 1; }
+@keyframes stack-flow {
+  to { transform: scaleY(1); }
+}
+
+@keyframes stack-node-bounce {
+  0%, 100% { scale: 1; }
+  35% { scale: 1.4; }
+  70% { scale: 0.92; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal[data-reveal="revealed"] .stack-signal {
-    animation: stack-signal 320ms linear calc(1300ms + var(--i) * 320ms);
+  .reveal[data-reveal="revealed"] .stack-flow {
+    animation: stack-flow var(--flow-step) linear calc(var(--flow-start) + var(--i) * var(--flow-step)) forwards;
+  }
+
+  .reveal[data-reveal="revealed"] .stack-node {
+    animation: stack-node-bounce 420ms ease-in-out calc(var(--flow-start) + var(--i) * var(--flow-step) - 150ms);
   }
 }
 

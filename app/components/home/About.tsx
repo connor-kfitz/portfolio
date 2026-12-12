@@ -78,7 +78,7 @@ export default function About() {
                 {index < stackLayers.length - 1 && (
                   <span aria-hidden="true" className="absolute left-[7px] top-(--node) h-full w-0.5">
                     <span className="stack-line absolute inset-0 bg-primary/25"/>
-                    <span className="stack-signal absolute left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ring-4 ring-primary/20"/>
+                    <span className="stack-flow absolute inset-0 bg-primary"/>
                   </span>
                 )}
                 <span

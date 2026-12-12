@@ -5,7 +5,7 @@
     "description": "Medical isotope shield catalog and inquiry system. Custom admin content management system for adding, updating, and deleting products.",
     "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     "featured": true,
-    "highlight": "+60% indexed pages · 98% faster content updates",
+    "highlight": "+40% site traffic · 98% faster content updates",
     "meta": [
       {
         "label": "Type",
@@ -44,8 +44,8 @@
     ],
     "metrics": [
       {
-        "value": "+60%",
-        "label": "indexed pages"
+        "value": "98%",
+        "label": "faster content updates"
       },
       {
         "value": "+40%",
@@ -53,11 +53,11 @@
       },
       {
         "value": "+30%",
-        "label": "time on site"
+        "label": "time spent on the site"
       },
       {
-        "value": "98%",
-        "label": "faster content updates"
+        "value": "4×",
+        "label": "clicks from Google search, year over year"
       }
     ],
     "outcomes": [
@@ -92,7 +92,7 @@
     "description": "Bilingual training and certification portal for the Transportation of Dangerous Goods, Class 7. Students study, take a timed exam, and download their certificate, while admins manage everything from a dashboard.",
     "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Better Auth"],
     "featured": true,
-    "highlight": "1,200+ students · 1,500 enrollments migrated",
+    "highlight": "1,200+ users migrated · 3 security vulnerabilities resolved",
     "meta": [
       {
         "label": "Type",
@@ -135,15 +135,19 @@
     "metrics": [
       {
         "value": "1,200+",
-        "label": "students migrated"
+        "label": "users migrated"
       },
       {
-        "value": "1,500",
-        "label": "enrollments migrated"
+        "value": "100%",
+        "label": "of student history carried over"
       },
       {
-        "value": "860",
-        "label": "past exam attempts preserved"
+        "value": "3",
+        "label": "security vulnerabilities in the old site resolved"
+      },
+      {
+        "value": "2",
+        "label": "legacy systems replaced by one app"
       }
     ],
     "outcomes": [

@@ -39,9 +39,7 @@ export default function FeaturedProject({ project, reversed = false }: FeaturedP
       {/* Details */}
       <div className="reveal-text max-w-xl">
         <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-balance lg:-mt-1.5">
-          <Link href={detailsHref} className="hover:text-primary transition-colors">
-            {project.name}
-          </Link>
+          {project.name}
         </h3>
         <p className="text-lg text-muted-foreground mb-5 text-pretty">
           {project.description}
