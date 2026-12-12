@@ -33,7 +33,7 @@ export default function Hero() {
     return () => window.removeEventListener('scroll', update);
   }, []);
 
-  const larryScrollClass = `will-change-[translate,opacity] transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none ${isAtTop ? 'translate-y-0 opacity-100' : 'translate-y-[calc(var(--larry)*1.6)] opacity-0'}`;
+  const larryScrollClass = `will-change-[translate,opacity] transition-[translate,opacity] duration-600 ease-in-out motion-reduce:transition-none ${isAtTop ? 'translate-y-0 opacity-100' : 'translate-y-[calc(var(--larry)*0.8)] opacity-0'}`;
 
   return (
     <section
